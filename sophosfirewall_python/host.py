@@ -6,6 +6,7 @@ Unless required by applicable law or agreed to in writing, software distributed 
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing
 permissions and limitations under the License.
 """
+
 from sophosfirewall_python.utils import Utils
 from sophosfirewall_python.api_client import SophosFirewallInvalidArgument
 
@@ -47,11 +48,13 @@ class IPHost:
                 "Response", {}
             ).get("IPHost"):
                 if isinstance(ip_resp["Response"]["IPHost"], list):
-                    ip_resp["Response"]["IPHost"].extend(list_resp["Response"]["IPHost"])
+                    ip_resp["Response"]["IPHost"].extend(
+                        list_resp["Response"]["IPHost"]
+                    )
                 else:
-                    ip_resp["Response"]["IPHost"] = [
-                        ip_resp["Response"]["IPHost"]
-                    ] + [list_resp["Response"]["IPHost"]]
+                    ip_resp["Response"]["IPHost"] = [ip_resp["Response"]["IPHost"]] + [
+                        list_resp["Response"]["IPHost"]
+                    ]
                 return ip_resp
             return list_resp if list_resp.get("Response", {}).get("IPHost") else ip_resp
 
@@ -162,7 +165,9 @@ class IPHost:
         if iphost.get("HostType") != "IPList":
             raise SophosFirewallInvalidArgument(f"Host {name} is not an IPList type")
 
-        exist_list = iphost.get("ListOfIPAddresses") if "ListOfIPAddresses" in iphost else None
+        exist_list = (
+            iphost.get("ListOfIPAddresses") if "ListOfIPAddresses" in iphost else None
+        )
 
         new_ip_list = []
         if exist_list and isinstance(exist_list, str):
@@ -177,7 +182,11 @@ class IPHost:
                 elif action.lower() == "remove" and ip in new_ip_list:
                     new_ip_list.remove(ip)
 
-        if action and action.lower() == "add" and len(new_ip_list) > MAX_IPLIST_ADDRESSES:
+        if (
+            action
+            and action.lower() == "add"
+            and len(new_ip_list) > MAX_IPLIST_ADDRESSES
+        ):
             raise SophosFirewallInvalidArgument(
                 f"Cannot add IPs - would exceed maximum of {MAX_IPLIST_ADDRESSES} addresses"
             )

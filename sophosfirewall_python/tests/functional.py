@@ -10,12 +10,13 @@ permissions and limitations under the License.
 Tests are designed to run against live Sophos XG firewall. The following environment variables must be defined:
 
 XG_USERNAME
-XG_PASSWORD 
+XG_PASSWORD
 XG_HOSTNAME
 API_VERSION (ex. 2000.1) - The version is returned in the response, so it is necessary to specify which API
-version is expected to be seen during testing.  
+version is expected to be seen during testing.
 
 """
+
 import os
 import pytest
 from sophosfirewall_python.firewallapi import SophosFirewall
@@ -59,7 +60,9 @@ def setup(request):
 
         print("\nTest cleanup...")
         print("Removing FUNC_TESTHOST1 from LocalServiceACL")
-        resp = fw.update_acl_rule(name="FUNC_SVCACL", source_list=["FUNC_TESTHOST1"], update_action="remove")
+        resp = fw.update_acl_rule(
+            name="FUNC_SVCACL", source_list=["FUNC_TESTHOST1"], update_action="remove"
+        )
         print(
             f"{resp['Response']['LocalServiceACL']['Status']['@code']}: {resp['Response']['LocalServiceACL']['Status']['#text']}"
         )
@@ -121,6 +124,7 @@ def test_create_ip_hostgroup(setup):
     )
     assert response["Response"]["IPHostGroup"]["Status"] == expected_result
 
+
 def test_create_ip_host_iplist(setup):
     """Test create_ip_host_iplist method."""
 
@@ -128,17 +132,18 @@ def test_create_ip_host_iplist(setup):
     response = setup.create_ip_host(
         name="FUNC_TESTHOST1_IPLIST",
         ip_list=["192.168.1.10", "192.168.1.11"],
-        host_type="IPList",)
+        host_type="IPList",
+    )
     assert response["Response"]["IPHost"]["Status"] == expected_result
-    
+
+
 def test_get_ip_host(setup):
-    
-    expected_result = {
-        "ListOfIPAddresses": ["192.168.1.10", "192.168.1.11"]
-    }
+
+    expected_result = {"ListOfIPAddresses": ["192.168.1.10", "192.168.1.11"]}
 
     response = setup.get_ip_host(name="FUNC_TESTHOST1_IPLIST")
     assert response["Response"]["IPHost"]["ListOfIPAddresses"] == expected_result
+
 
 def test_update_iplist_add(setup):
     """Test update_iplist method."""
@@ -154,7 +159,8 @@ def test_update_iplist_add(setup):
         action="add",
     )
     assert response["Response"]["IPHost"]["Status"] == expected_result
-    
+
+
 def test_update_iplist_duplicate(setup):
     """Test update_iplist method."""
 
@@ -169,16 +175,16 @@ def test_update_iplist_duplicate(setup):
         action="add",
     )
     assert response["Response"]["IPHost"]["Status"] == expected_result
-    
+
+
 def test_get_ip_host_2(setup):
-    
-    expected_result = {
-        "ListOfIPAddresses": ["192.168.1.10", "192.168.1.11"]
-    }
+
+    expected_result = {"ListOfIPAddresses": ["192.168.1.10", "192.168.1.11"]}
 
     response = setup.get_ip_host(name="FUNC_TESTHOST1_IPLIST")
     assert response["Response"]["IPHost"]["ListOfIPAddresses"] == expected_result
-    
+
+
 def test_update_iplist_remove(setup):
     """Test update_iplist method."""
 
@@ -200,7 +206,8 @@ def test_update_iplist_remove(setup):
         action="add",
     )
     assert response["Response"]["IPHost"]["Status"] == expected_result
-    
+
+
 def test_update_iplist_remove_failed(setup):
     """Test update_iplist method."""
 
@@ -358,6 +365,7 @@ def test_create_rule(setup):
     response = setup.create_rule(rule_params=rule_params)
     assert response["Response"]["FirewallRule"]["Status"] == expected_result
 
+
 def test_update_rule(setup):
     """Test update_rule method."""
 
@@ -371,6 +379,7 @@ def test_update_rule(setup):
 
     response = setup.get_rule(name="FUNC_TESTRULE1")
     assert response["Response"]["FirewallRule"]["NetworkPolicy"]["Action"] == "Drop"
+
 
 def test_create_urlgroup(setup):
     """Test create_urlgroup method."""
@@ -541,18 +550,22 @@ def test_create_acl_rule(setup):
         "#text": "Configuration applied successfully.",
     }
 
-    response = setup.create_acl_rule(name="FUNC_SVCACL",
-                                     description="Created by Functional testing, ok to delete",
-                                     source_list=["FUNC_TESTHOST1"],
-                                     dest_list=["FUNC_TESTHOST2"],
-                                     service_list=["DNS"],
-                                    )
+    response = setup.create_acl_rule(
+        name="FUNC_SVCACL",
+        description="Created by Functional testing, ok to delete",
+        source_list=["FUNC_TESTHOST1"],
+        dest_list=["FUNC_TESTHOST2"],
+        service_list=["DNS"],
+    )
     assert response["Response"]["LocalServiceACL"]["Status"] == update_result
 
     response = setup.get_acl_rule(name="FUNC_SVCACL")
     assert "FUNC_TESTHOST1" in response["Response"]["LocalServiceACL"]["Hosts"]["Host"]
-    assert "FUNC_TESTHOST2" in response["Response"]["LocalServiceACL"]["Hosts"]["DstHost"]
+    assert (
+        "FUNC_TESTHOST2" in response["Response"]["LocalServiceACL"]["Hosts"]["DstHost"]
+    )
     assert "DNS" in response["Response"]["LocalServiceACL"]["Services"]["Service"]
+
 
 def test_update_acl_rule(setup):
     """Test update_acl_rule method."""
@@ -562,7 +575,9 @@ def test_update_acl_rule(setup):
         "#text": "Configuration applied successfully.",
     }
 
-    response = setup.update_acl_rule(name="FUNC_SVCACL", dest_list=["FUNC_TESTHOST2"], update_action="remove")
+    response = setup.update_acl_rule(
+        name="FUNC_SVCACL", dest_list=["FUNC_TESTHOST2"], update_action="remove"
+    )
     assert response["Response"]["LocalServiceACL"]["Status"] == update_result
 
     response = setup.get_acl_rule(name="FUNC_SVCACL")

@@ -6,7 +6,9 @@ Unless required by applicable law or agreed to in writing, software distributed 
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing
 permissions and limitations under the License.
 """
+
 from sophosfirewall_python.utils import Utils
+
 
 class FirewallRule:
     """Class for working with firewall rule(s)."""
@@ -121,7 +123,7 @@ class FirewallRule:
         Returns:
             dict: XML response converted to Python dictionary
         """
-        updated_rule_params = dict(rulename=name)
+        updated_rule_params = {"rulename": name}
 
         # Get the existing rule
         exist_rule = self.get(name=name)["Response"]["FirewallRule"]
@@ -130,7 +132,7 @@ class FirewallRule:
             updated_rule_params["action"] = rule_params.get("action")
         else:
             updated_rule_params["action"] = exist_rule["NetworkPolicy"]["Action"]
-        
+
         if rule_params.get("description"):
             updated_rule_params["description"] = rule_params.get("description")
         else:
@@ -144,7 +146,7 @@ class FirewallRule:
 
         if rule_params.get("after_rulename"):
             updated_rule_params["after_rulename"] = rule_params.get("after_rulename")
-        
+
         if rule_params.get("before_rulename"):
             updated_rule_params["before_rulename"] = rule_params.get("before_rulename")
 
@@ -157,7 +159,9 @@ class FirewallRule:
             updated_rule_params["src_zones"] = rule_params.get("src_zones")
         else:
             if "SourceZones" in exist_rule["NetworkPolicy"]:
-                updated_rule_params["src_zones"] = Utils.ensure_list(exist_rule["NetworkPolicy"]["SourceZones"]["Zone"])
+                updated_rule_params["src_zones"] = Utils.ensure_list(
+                    exist_rule["NetworkPolicy"]["SourceZones"]["Zone"]
+                )
             else:
                 updated_rule_params["src_zones"] = None
 
@@ -165,7 +169,9 @@ class FirewallRule:
             updated_rule_params["dst_zones"] = rule_params.get("dst_zones")
         else:
             if "DestinationZones" in exist_rule["NetworkPolicy"]:
-                updated_rule_params["dst_zones"] = Utils.ensure_list(exist_rule["NetworkPolicy"]["DestinationZones"]["Zone"])
+                updated_rule_params["dst_zones"] = Utils.ensure_list(
+                    exist_rule["NetworkPolicy"]["DestinationZones"]["Zone"]
+                )
             else:
                 updated_rule_params["dst_zones"] = None
 
@@ -173,7 +179,9 @@ class FirewallRule:
             updated_rule_params["src_networks"] = rule_params.get("src_networks")
         else:
             if "SourceNetworks" in exist_rule["NetworkPolicy"]:
-                updated_rule_params["src_networks"] = Utils.ensure_list(exist_rule["NetworkPolicy"]["SourceNetworks"]["Network"])
+                updated_rule_params["src_networks"] = Utils.ensure_list(
+                    exist_rule["NetworkPolicy"]["SourceNetworks"]["Network"]
+                )
             else:
                 updated_rule_params["src_networks"] = None
 
@@ -181,7 +189,9 @@ class FirewallRule:
             updated_rule_params["dst_networks"] = rule_params.get("dst_networks")
         else:
             if "DestinationNetworks" in exist_rule["NetworkPolicy"]:
-                updated_rule_params["dst_networks"] = Utils.ensure_list(exist_rule["NetworkPolicy"]["DestinationNetworks"]["Network"])
+                updated_rule_params["dst_networks"] = Utils.ensure_list(
+                    exist_rule["NetworkPolicy"]["DestinationNetworks"]["Network"]
+                )
             else:
                 updated_rule_params["dst_networks"] = None
 
@@ -189,7 +199,9 @@ class FirewallRule:
             updated_rule_params["service_list"] = rule_params.get("service_list")
         else:
             if "Services" in exist_rule["NetworkPolicy"]:
-                updated_rule_params["service_list"] = Utils.ensure_list(exist_rule["NetworkPolicy"]["Services"]["Service"])
+                updated_rule_params["service_list"] = Utils.ensure_list(
+                    exist_rule["NetworkPolicy"]["Services"]["Service"]
+                )
             else:
                 updated_rule_params["service_list"] = None
 
@@ -218,7 +230,7 @@ class FirewallRule:
             "scan_imap",
             "scan_imaps",
             "scan_pop3",
-            "scan_pop3s"
+            "scan_pop3s",
         ]
         for param in params:
             if param in rule_params:

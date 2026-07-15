@@ -106,7 +106,7 @@ class SophosFirewall:
         filename: str,
         template_vars: dict,
         template_dir: str = None,
-        timeout: int = 30, 
+        timeout: int = 30,
         debug: bool = False,
     ) -> dict:
         """Submits XML payload stored as a Jinja2 file
@@ -121,7 +121,9 @@ class SophosFirewall:
         Returns:
             dict
         """
-        return self.client.submit_template(filename, template_vars, template_dir, timeout, debug)
+        return self.client.submit_template(
+            filename, template_vars, template_dir, timeout, debug
+        )
 
     def submit_xml(
         self,
@@ -145,7 +147,12 @@ class SophosFirewall:
         )
 
     def remove(
-        self, xml_tag: str, name: str, key: str = "Name", timeout: int = 30, output_format: str = "dict"
+        self,
+        xml_tag: str,
+        name: str,
+        key: str = "Name",
+        timeout: int = 30,
+        output_format: str = "dict",
     ):
         """Remove an object from the firewall.
 
@@ -671,7 +678,7 @@ class SophosFirewall:
         end_ip: str = None,
         host_type: str = "IP",
         debug: bool = False,
-        ip_list: list = None
+        ip_list: list = None,
     ):
         """Create IP Host.
 
@@ -690,14 +697,8 @@ class SophosFirewall:
         return IPHost(self.client).create(
             name, ip_address, mask, start_ip, end_ip, host_type, debug, ip_list
         )
-        
-    def update_iplist(
-        self,
-        name: str,
-        ip_list: list,
-        action: str,
-        debug: bool = False
-    ):
+
+    def update_iplist(self, name: str, ip_list: list, action: str, debug: bool = False):
         """Update IP list for an existing IPHost.
 
         Args:
@@ -939,15 +940,29 @@ class SophosFirewall:
         return Zone(self.client).create(
             name=name, zone_type=zone_type, zone_params=zone_params, debug=debug
         )
-    
-    def create_webfilterpolicy(self, name, default_action, download_file_size_restriction='0',
-                                 enable_reporting="Enable", download_file_size_restriction_enabled='0',
-                                 goog_app_domain_list=None, goog_app_domain_list_enabled='0',
-                                 youtube_filter_is_strict='0', youtube_filter_enabled='0',
-                                 enforce_safe_search='0', enforce_image_licensing='0',
-                                 xff_enabled='0', office_365_tenants_list=None,
-                                 office_365_directory_id=None, office_365_enabled='0',
-                                 quota_limit=60, description=None, rules=None, debug: bool = False):
+
+    def create_webfilterpolicy(
+        self,
+        name,
+        default_action,
+        download_file_size_restriction="0",
+        enable_reporting="Enable",
+        download_file_size_restriction_enabled="0",
+        goog_app_domain_list=None,
+        goog_app_domain_list_enabled="0",
+        youtube_filter_is_strict="0",
+        youtube_filter_enabled="0",
+        enforce_safe_search="0",
+        enforce_image_licensing="0",
+        xff_enabled="0",
+        office_365_tenants_list=None,
+        office_365_directory_id=None,
+        office_365_enabled="0",
+        quota_limit=60,
+        description=None,
+        rules=None,
+        debug: bool = False,
+    ):
         """Create a Web Filter Policy
 
         Args:
@@ -1000,11 +1015,16 @@ class SophosFirewall:
             quota_limit=quota_limit,
             description=description,
             rules=rules,
-            debug=debug
+            debug=debug,
         )
-    
+
     def create_useractivity(
-        self,name: str, description: str = None, category_list: list[dict] = None, debug: bool = False):
+        self,
+        name: str,
+        description: str = None,
+        category_list: list[dict] = None,
+        debug: bool = False,
+    ):
         """Create a User Activity object
 
         Args:
@@ -1541,14 +1561,29 @@ class SophosFirewall:
         """
         return Zone(self.client).update(name, zone_params, debug)
 
-    def update_webfilterpolicy(self, name, default_action=None, download_file_size_restriction='0',
-                                 enable_reporting="Enable", download_file_size_restriction_enabled='0',
-                                 goog_app_domain_list=None, goog_app_domain_list_enabled='0',
-                                 youtube_filter_is_strict='0', youtube_filter_enabled='0',
-                                 enforce_safe_search='0', enforce_image_licensing='0',
-                                 xff_enabled='0', office_365_tenants_list=None,
-                                 office_365_directory_id=None, office_365_enabled='0',
-                                 quota_limit=60, description=None, rules=None, rule_action="add", debug: bool = False):
+    def update_webfilterpolicy(
+        self,
+        name,
+        default_action=None,
+        download_file_size_restriction="0",
+        enable_reporting="Enable",
+        download_file_size_restriction_enabled="0",
+        goog_app_domain_list=None,
+        goog_app_domain_list_enabled="0",
+        youtube_filter_is_strict="0",
+        youtube_filter_enabled="0",
+        enforce_safe_search="0",
+        enforce_image_licensing="0",
+        xff_enabled="0",
+        office_365_tenants_list=None,
+        office_365_directory_id=None,
+        office_365_enabled="0",
+        quota_limit=60,
+        description=None,
+        rules=None,
+        rule_action="add",
+        debug: bool = False,
+    ):
         """Update a Web Filter Policy
 
         Args:
@@ -1580,7 +1615,7 @@ class SophosFirewall:
                 - policy_rule_enabled (str, optional): '1' to enable, '0' to disable. Defaults to 1.
                 - ccl_rule_enabled (str, optional): '1' to enable, '0' to disable. Defaults to 0.
             rule_action (str, optional): Action for rules ('add' or 'replace'). To remove rules, use 'replace' with the new complete list. Defaults to "add".
-            
+
         Returns:
             dict: XML response converted to Python dictionary
         """
@@ -1604,8 +1639,9 @@ class SophosFirewall:
             description=description,
             rules=rules,
             rule_action=rule_action,
-            debug=debug
+            debug=debug,
         )
+
 
 # Export the error classes for backward compatibility
 __all__ = [
